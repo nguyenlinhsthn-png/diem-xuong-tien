@@ -16,15 +16,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13242e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313242e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23c8106f' stroke-width='7' stroke-dasharray='94 126' transform='rotate(-90 32 32)' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313242e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ff3b3b' stroke-width='7' stroke-dasharray='94 126' transform='rotate(-90 32 32)' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a valuation report a careful advisor hands a buyer
    IDEA a surveyor's appraisal sheet laid over a site map
-   COLOUR sea field, land paper, contour brown, ink, magenta for the verdict and the advisor buttons
+   COLOUR sea field, land paper, contour brown, ink, bright red for warnings and advisor buttons, bright green for good scores and hover
    TYPE Overpass 800 display + Overpass text */
-:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123341);--land:light-dark(#fbfbf2,#0d1c24);--card:light-dark(#ffffff,#132a35);--ink:light-dark(#13242e,#e9f1f3);--mute:light-dark(#4b5d66,#a9bcc4);--brown:light-dark(#a8551b,#e39a62);--mag:light-dark(#c8106f,#ff5fb0);--line:light-dark(#d6dccf,#24414e);--ok:light-dark(#1d7a4f,#5fd39b);--warn:light-dark(#9a5c00,#f2b54a);--bad:light-dark(#b3261e,#ff8a80);--zalo:#0068ff}
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123341);--land:light-dark(#fbfbf2,#0d1c24);--card:light-dark(#ffffff,#132a35);--ink:light-dark(#13242e,#e9f1f3);--mute:light-dark(#4b5d66,#a9bcc4);--brown:light-dark(#a8551b,#e39a62);--mag:light-dark(#e60012,#ff4d4d);--cta:#e60012;--cta-h:#c4000f;--go:#00a63e;--go-h:#008f35;--line:light-dark(#d6dccf,#24414e);--ok:light-dark(#00a63e,#22e07a);--warn:light-dark(#d97706,#ffb020);--bad:light-dark(#e60012,#ff4d4d);--zalo:#0068ff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,17 +52,18 @@ p{margin:0 0 12px}
 input,select,button,textarea{font:inherit;font-size:16px}
 input[type=text],input[type=tel],input[type=email],select,textarea{min-height:46px;padding:10px 12px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
 .search input{flex:1 1 240px}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--mag);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--go);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--ink);color:var(--land);font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
-.btn:hover{background:var(--mag);color:#fff}
-.btn.alt{background:var(--mag);color:#fff}
+.btn:hover{background:var(--go);color:#fff}
+.btn.alt{background:var(--cta);color:#fff}
+.btn.alt:hover{background:var(--go)}
 .btn.zl{background:var(--zalo);color:#fff}
 .btn.zl:hover{filter:brightness(1.1)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn.ghost:hover{border-color:var(--mag);color:var(--mag);background:transparent}
+.btn.ghost:hover{border-color:var(--go);color:var(--go);background:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);cursor:pointer;font-weight:600}
-.chip:hover{border-color:var(--mag)}
+.chip:hover{border-color:var(--go);color:var(--go)}
 .small{font-size:13.5px;color:var(--mute)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px)}
 .dialrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-bottom:16px}
@@ -93,7 +94,8 @@ form label.lb,form .lb{font-weight:600;font-size:15px}
 .opt input{position:absolute;opacity:0;width:1px;height:1px}
 .opt span{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);background:var(--card);font-size:15px;font-weight:600}
 .opt input:checked+span{background:var(--ink);color:var(--land);border-color:var(--ink)}
-.opt:hover span{border-color:var(--mag)}
+.opt:hover span{border-color:var(--go)}
+.opt input:checked+span{background:var(--go);border-color:var(--go);color:#fff}
 .sub{margin-top:8px;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--sea) 35%,transparent)}
 .sub .lb{font-size:14px;margin-bottom:6px;display:block}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mute);margin:6px 0 12px}
@@ -125,13 +127,21 @@ td.n{white-space:nowrap}
 .comm{background:var(--ink);color:var(--land)}
 .comm .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .comm ul{list-style:none;padding:0}
-.comm li::before{content:"✓ ";color:var(--mag);font-weight:800}
+.comm li::before{content:"✓ ";color:light-dark(#2fe07a,#00a63e);font-weight:800}
 .comm .tl{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15;margin:0 0 12px}
-.comm .hl{font-weight:800;color:var(--mag)}
-footer{font-size:14px;color:var(--mute)}
+.comm .hl{font-weight:800;color:light-dark(#ff4d4d,#e60012)}
+/* đỏ tươi: cảnh báo, nhấn mạnh · xanh tươi: điểm tốt, phù hợp */
+.red{color:var(--bad);font-weight:700}
+.green{color:var(--ok);font-weight:700}
+.req{color:var(--bad)}
+.risk h3{color:var(--bad)}
+.risk li::marker{color:var(--bad)}
+.note.alert{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent)}
+.note.alert b{color:var(--bad)}
+.check li b{color:var(--bad)}footer{font-size:14px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
-.links a:hover{border-color:var(--mag);color:var(--mag)}
+.links a:hover{border-color:var(--go);color:var(--go)}
 @media(max-width:860px){.grid,.comm .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.dialrow{grid-template-columns:minmax(0,1fr);justify-items:start}.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}.cta .btn{width:100%}.brand small{display:none}.zbtn .lg{display:none}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -141,7 +151,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="brandbar">
  <div class="wrap">
   <a class="brand" href="./">
-   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="7"/><circle cx="32" cy="32" r="20" fill="none" stroke="#ff5fb0" stroke-width="7" stroke-dasharray="94 126" transform="rotate(-90 32 32)" stroke-linecap="round"/></svg>
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="7"/><circle cx="32" cy="32" r="20" fill="none" stroke="#ff3b3b" stroke-width="7" stroke-dasharray="94 126" transform="rotate(-90 32 32)" stroke-linecap="round"/></svg>
    <span><b>Điểm Xuống Tiền</b><small>by Nguyễn Tâm Thành Phát</small></span>
   </a>
   <a class="zbtn" id="topcomm" target="_blank" rel="noopener">Cộng đồng Zalo<span class="lg">&nbsp;miễn phí</span></a>
@@ -169,7 +179,7 @@ footer{font-size:14px;color:var(--mute)}
     <h3 id="gtitle">Nhận bảng điểm đầy đủ, miễn phí</h3>
     <p class="small" id="gsub">Để lại thông tin để mở kết quả. Bạn sẽ nhận thêm bảng giá và quỹ căn mới khi có cập nhật.</p>
     <form id="lform" novalidate>
-     <div class="f"><label class="lb" for="name">Họ tên *</label><input type="text" id="name" autocomplete="name"></div>
+     <div class="f"><label class="lb" for="name">Họ tên <span class="req">*</span></label><input type="text" id="name" autocomplete="name"></div>
      <div class="two">
       <div class="f"><label class="lb" for="phone">Số điện thoại</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel"></div>
       <div class="f"><label class="lb" for="email">Email</label><input type="email" id="email" autocomplete="email"></div>
@@ -216,13 +226,13 @@ footer{font-size:14px;color:var(--mute)}
    </div>
    <div class="cols">
     <div class="panel"><h3>Dòng sản phẩm nên mua</h3><ul class="buy" id="rbuy"></ul></div>
-    <div class="panel"><h3>Rủi ro cần kiểm tra trước khi cọc</h3><ul id="rrisk"></ul></div>
+    <div class="panel risk"><h3>⚠️ Rủi ro cần kiểm tra trước khi cọc</h3><ul id="rrisk"></ul></div>
    </div>
    <div class="panel" style="margin-top:18px"><h3>So sánh với dự án lân cận và mặt bằng thị trường</h3>
     <div class="scroll"><table class="stack"><thead><tr><th>Dự án / chỉ số</th><th>Loại hình</th><th>Mức giá</th><th>Ghi chú</th></tr></thead><tbody id="rcomp"></tbody></table></div>
    </div>
    <div class="panel src" style="margin-top:18px"><h3>Nguồn số liệu</h3><ul id="rsrc"></ul></div>
-   <p class="note" style="margin-top:18px">Phần lớn giá trong bảng là giá rao hoặc giá dự kiến, không phải giá giao dịch. Trước khi đặt cọc, hãy đối chiếu bảng giá, chính sách và pháp lý chính thức của chủ đầu tư.</p>
+   <p class="note alert" style="margin-top:18px"><b>Lưu ý:</b> Phần lớn giá trong bảng là giá rao hoặc giá dự kiến, không phải giá giao dịch. Trước khi đặt cọc, hãy đối chiếu bảng giá, chính sách và pháp lý chính thức của chủ đầu tư.</p>
   </div>
  </section>
 
@@ -372,7 +382,7 @@ function renderReport(p){
     const lab={ok:"Nên mua",warn:"Cân nhắc",bad:"Tránh"};
     fit.push(`<p style="margin:0 0 6px">Loại bạn quan tâm (${esc(units.join(", "))}): ${hits.length?hits.map(([k,x])=>`<span class="pill p-${k}">${lab[k]}</span>${esc(x)}`).join(" "):"dự án chưa có nhận định riêng cho loại này, Nguyễn Tâm sẽ tư vấn thêm khi gọi lại."}</p>`);
   }
-  if(contact&&(contact.loan==="Trên 50%"||contact.loan==="30–50%")&&p.s.dong[0]<50) fit.push(`<p style="margin:0">Bạn dự kiến vay ${esc(contact.loan.toLowerCase())}, trong khi điểm dòng tiền của dự án chỉ ${p.s.dong[0]}/100. Ví dụ vay 5 tỷ ở lãi thả nổi 13%/năm là khoảng 54 triệu/tháng tiền lãi. Hãy chắc rằng thu nhập trả được khoản này trong ít nhất 2 năm.</p>`);
+  if(contact&&(contact.loan==="Trên 50%"||contact.loan==="30–50%")&&p.s.dong[0]<50) fit.push(`<p class="red" style="margin:0">⚠️ Bạn dự kiến vay ${esc(contact.loan.toLowerCase())}, trong khi điểm dòng tiền của dự án chỉ ${p.s.dong[0]}/100. Ví dụ vay 5 tỷ ở lãi thả nổi 13%/năm là khoảng 54 triệu/tháng tiền lãi. Hãy chắc rằng thu nhập trả được khoản này trong ít nhất 2 năm.</p>`);
   $("cfit").innerHTML = fit.join(""); $("cfit").classList.toggle("hide",!fit.length);
   $("rbuy").innerHTML = p.buy.map(([k,x])=>`<li><span class="pill p-${k}">${k==="ok"?"Nên mua":k==="warn"?"Cân nhắc":"Tránh"}</span>${esc(x)}</li>`).join("");
   $("rrisk").innerHTML = p.risk.map(x=>`<li>${esc(x)}</li>`).join("");
