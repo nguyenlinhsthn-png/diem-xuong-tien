@@ -142,6 +142,15 @@ td.n{white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
 .links a:hover{border-color:var(--go);color:var(--go)}
+/* top dự án dạng hashtag */
+.tags{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14.5px}
+#chips{display:flex;flex-wrap:wrap;gap:2px 14px}
+.tag-h{border:0;background:none;padding:4px 0;color:var(--ink);opacity:.8;font-weight:600;cursor:pointer;font-size:14.5px}
+.tag-h:hover{color:var(--go);opacity:1;text-decoration:underline}
+/* nhấp nháy ô tìm dự án khi khách chưa chọn dự án */
+@keyframes blinkpick{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px var(--bad)}}
+.blink #q{animation:blinkpick .5s ease-in-out 4;border-color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.blink #q{animation:none;box-shadow:0 0 0 4px var(--bad)}}
 /* gợi ý dự án khi gõ từ khóa */
 .sugbox{position:relative}
 .sug{display:grid;gap:4px;margin:-4px 0 12px;padding:8px;background:var(--card);border:1.5px solid var(--go);border-radius:10px;box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 18%,transparent)}
@@ -188,8 +197,8 @@ td.n{white-space:nowrap}
     <button class="btn" type="submit">Tìm dự án</button>
    </form>
    <div class="sug hide" id="sug" role="listbox" aria-label="Dự án gợi ý"></div>
-   <p class="small" style="margin:0 0 8px">Hoặc chọn nhanh:</p>
-   <div class="chips" id="chips"></div>
+   <p class="err" id="pickerr" style="min-height:0;margin:0 0 6px"></p>
+   <div class="tags"><span class="small">Tìm nhiều nhất:</span> <span id="chips"></span></div>
    <p class="small" style="margin-top:14px">Dữ liệu cập nhật ngày <b id="upd1"></b> từ báo cáo CBRE, Savills, Cushman &amp; Wakefield, VNDirect, báo chí và giá rao trên các kênh mua bán lớn. Không thấy dự án của bạn? Cứ nhập tên, Nguyễn Tâm sẽ chấm theo cùng bộ tiêu chí và gửi riêng cho bạn.</p>
   </div>
   <div id="card" class="panel locked" aria-live="polite">
@@ -201,25 +210,27 @@ td.n{white-space:nowrap}
     <h3 id="gtitle">Nhận bảng điểm đầy đủ, miễn phí</h3>
     <p class="small" id="gsub">Để lại thông tin để mở kết quả. Bạn sẽ nhận thêm bảng giá và quỹ căn mới khi có cập nhật.</p>
     <form id="lform" novalidate>
+     <fieldset id="fs" style="border:0;padding:0;margin:0;min-width:0">
      <div class="f"><label class="lb" for="name">Họ tên <span class="req">*</span></label><input type="text" id="name" autocomplete="name"></div>
      <div class="two">
       <div class="f"><label class="lb" for="email">Email <span class="req">*</span></label><input type="email" id="email" autocomplete="email"></div>
       <div class="f"><label class="lb" for="phone">Số điện thoại <span class="small">(không bắt buộc)</span></label><input type="tel" id="phone" autocomplete="tel" inputmode="tel"></div>
      </div>
      <fieldset class="f" style="border:0;padding:0;margin:0 0 12px">
-      <legend class="lb" style="padding:0;margin-bottom:6px">1. Bạn quan tâm loại sản phẩm nào?</legend>
+      <legend class="lb" style="padding:0;margin-bottom:6px">1. Bạn quan tâm loại sản phẩm nào? <span class="req">*</span></legend>
       <div class="opts" id="kind"></div>
       <div class="sub hide" id="subHigh"><span class="lb">Loại căn hộ (chọn được nhiều)</span><div class="opts" id="unitHigh"></div></div>
       <div class="sub hide" id="subLow"><span class="lb">Loại thấp tầng (chọn được nhiều)</span><div class="opts" id="unitLow"></div></div>
      </fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">2. Mục đích chính</legend><div class="opts" id="goal"></div></fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">3. Dự định nắm giữ</legend><div class="opts" id="hold"></div></fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">4. Ngân sách</legend><div class="opts" id="budget"></div></fieldset>
-     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">5. Dự kiến vay ngân hàng</legend><div class="opts" id="loan"></div></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">2. Mục đích chính <span class="req">*</span></legend><div class="opts" id="goal"></div></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">3. Dự định nắm giữ <span class="req">*</span></legend><div class="opts" id="hold"></div></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">4. Ngân sách <span class="req">*</span></legend><div class="opts" id="budget"></div></fieldset>
+     <fieldset class="f" style="border:0;padding:0;margin:0 0 12px"><legend class="lb" style="padding:0;margin-bottom:6px">5. Dự kiến vay ngân hàng <span class="req">*</span></legend><div class="opts" id="loan"></div></fieldset>
      <label class="consent"><input type="checkbox" id="ok"> <span>Tôi đồng ý cho Nguyễn Tâm Thành Phát lưu và dùng thông tin trên để liên hệ tư vấn bất động sản, theo Nghị định 13/2023/NĐ-CP. Tôi có thể yêu cầu xóa bất kỳ lúc nào.</span></label>
      <div class="err" id="err" role="alert"></div>
      <button class="btn alt" type="submit" style="width:100%">Xem kết quả</button>
-     <p class="small" style="margin:8px 0 0">Bắt buộc: họ tên và email. Các câu 1–5 không bắt buộc, nhưng chọn càng đúng thì phân tích càng sát với nhu cầu của bạn.</p>
+     <p class="small" style="margin:8px 0 0">Mục có dấu <span class="req">*</span> là bắt buộc. Số điện thoại có thể để trống. Bạn trả lời càng đúng, bảng phân tích càng sát nhu cầu của bạn.</p>
+     </fieldset>
     </form>
    </div>
    <div class="gate hide" id="gdone"></div>
@@ -467,7 +478,20 @@ function renderReport(p){
 }
 
 /* mỗi lần mở hoặc tải lại trang là một lượt mới: chỉ điền sẵn họ tên, email, SĐT */
-let current=P.find(p=>p.id==="cxl")||P[0], unknownQ="", contact=null;
+let current=P.find(p=>p.id==="cxl")||P[0], unknownQ="", contact=null, chosen=false;
+/* chưa chọn dự án: form vẫn điền được, nhưng bấm "Xem kết quả" sẽ đưa khách lên ô tìm dự án */
+function needPick(){
+  chosen=false;
+  $("gtitle").textContent="Nhận bảng phân tích đầy đủ, miễn phí";
+  $("gsub").textContent="Chọn dự án ở ô tìm kiếm, rồi điền thông tin bên dưới để xem kết quả.";
+}
+function blinkPick(){
+  $("pickerr").textContent="Vui lòng chọn dự án bạn muốn xem trước: gõ tên dự án hoặc bấm một dự án bên dưới.";
+  window.scrollTo({top:0,behavior:"smooth"});
+  const f=$("sform"); f.classList.remove("blink"); void f.offsetWidth; f.classList.add("blink");
+  setTimeout(()=>{ $("q").focus({preventScroll:true}); },500);
+  setTimeout(()=>f.classList.remove("blink"),2600);
+}
 let saved=store.get("bds_lead",null);
 
 /* ===== gửi dữ liệu về Google Sheet (Apps Script) ===== */
@@ -486,6 +510,7 @@ function select(q,direct){
   send("search",{q:q.trim(),matched:p?p.name:"",score:p?total(p):null,name:(saved||{}).name||"",phone:(saved||{}).phone||"",email:(saved||{}).email||""});
   hideSug();
   contact=null; relock();
+  chosen=true; $("pickerr").textContent=""; $("err").textContent="";
   if(p){ renderCard(p); $("gtitle").textContent=`Bạn đã chọn: ${p.name}`; $("gsub").textContent="Cho chúng tôi biết nhu cầu của bạn để bảng phân tích bám đúng loại sản phẩm, mục đích và khả năng tài chính của bạn."; }
   else { renderCard(P.find(x=>x.id==="cxl")||P[0]); $("gtitle").textContent=`"${unknownQ}" chưa có trong dữ liệu`; $("gsub").textContent=`Để lại thông tin, ${CONFIG.ADVISOR} sẽ phân tích dự án này theo đúng nhu cầu của bạn và gửi trong 24 giờ.`; }
   $("card").scrollIntoView({behavior:"smooth",block:"start"});
@@ -511,6 +536,7 @@ function startOver(){
   contact=null; relock();
   document.querySelectorAll('#lform input[type=checkbox],#lform input[type=radio]').forEach(i=>{ if(i.id!=="ok") i.checked=false; i.disabled=false; });
   $("subHigh").classList.add("hide"); $("subLow").classList.add("hide");
+  renderCard(P.find(x=>x.id==="cxl")||P[0]); needPick();
   $("q").value=""; window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("q").focus(),400);
 }
 
@@ -556,12 +582,21 @@ $("lform").addEventListener("submit",e=>{
   e.preventDefault();
   const name=$("name").value.trim(), phone=$("phone").value.replace(/[\s.\-]/g,""), email=$("email").value.trim();
   const err=$("err"); err.textContent="";
+  if(!chosen){ err.textContent="Bạn chưa chọn dự án."; blinkPick(); return; }
   if(name.length<2){ $("name").focus(); return err.textContent="Vui lòng nhập họ tên."; }
   const okP=/^(0|\+?84)\d{9}$/.test(phone), okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   if(!okE){ $("email").focus(); return err.textContent="Vui lòng nhập email hợp lệ."; }
   if(phone&&!okP){ $("phone").focus(); return err.textContent="Số điện thoại chưa đúng (10 số). Có thể để trống ô này."; }
-  if(!$("ok").checked) return err.textContent="Vui lòng tick ô đồng ý để xem kết quả.";
   const kind=checked("kind"), hold=radio("hold");
+  const need=(id,msg)=>{ $(id).scrollIntoView({behavior:"smooth",block:"center"}); err.textContent=msg; };
+  if(!kind.length) return need("kind","Câu 1: vui lòng chọn loại sản phẩm (hoặc \"Chưa xác định\").");
+  if(kind.includes(KIND[0])&&!checked("uh").length) return need("unitHigh","Câu 1: vui lòng chọn ít nhất một loại căn hộ.");
+  if(kind.includes(KIND[1])&&!checked("ul").length) return need("unitLow","Câu 1: vui lòng chọn ít nhất một loại thấp tầng.");
+  if(!radio("goal")) return need("goal","Câu 2: vui lòng chọn mục đích chính.");
+  if(!hold) return need("hold","Câu 3: vui lòng chọn thời gian nắm giữ.");
+  if(!radio("budget")) return need("budget","Câu 4: vui lòng chọn ngân sách.");
+  if(!radio("loan")) return need("loan","Câu 5: vui lòng chọn mức vay ngân hàng.");
+  if(!$("ok").checked) return err.textContent="Vui lòng tick ô đồng ý để xem kết quả.";
   contact={name,phone:okP?phone:"",email,kind,
     unitHigh:kind.includes(KIND[0])?checked("uh"):[], unitLow:kind.includes(KIND[1])?checked("ul"):[],
     goal:radio("goal"),hold,budget:radio("budget"),loan:radio("loan")};
@@ -619,9 +654,25 @@ $("upd1").textContent=UPD;
 
 /* bấm "Tìm dự án": khớp đúng 1 dự án thì chọn luôn, nhiều dự án thì để khách chọn */
 $("sform").addEventListener("submit",e=>{ e.preventDefault(); const q=$("q").value; if(!q.trim()) return; const one=find(q); if(one){ $("q").value=one.name; select(one.name,one); } else showSug(q,true); });
-$("chips").innerHTML = P.map(p=>`<button type="button" class="chip" data-id="${p.id}">${esc(p.name.replace(/\s*\(.*\)/,""))}</button>`).join("");
-$("chips").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; const p=P.find(x=>x.id===b.dataset.id); $("q").value=p.name; select(p.name,p); });
+/* top 5 dự án được tìm nhiều nhất 30 ngày (lấy từ tab Tìm kiếm qua Apps Script);
+   chưa đủ dữ liệu thì bù bằng thứ tự mặc định trong DEFAULT_TOP */
+const DEFAULT_TOP=["op2","cxl","oly","hlx","op1","op3"];
+function drawTop(list){
+  const tag=p=>p.tag||p.name.replace(/\s*\(.*\)/,"").replace(/^Vinhomes\s+/i,"").split(/\s+/).map(w=>w[0].toUpperCase()+w.slice(1)).join("");
+  $("chips").innerHTML = list.slice(0,5).map(p=>`<button type="button" class="tag-h" data-id="${p.id}" title="${esc(p.name)}">#${esc(tag(p))}</button>`).join("");
+}
+function fillTop(names){
+  const picked=[];
+  for(const n of names){ const p=P.find(x=>x.name===n); if(p&&!picked.includes(p)) picked.push(p); }
+  for(const id of DEFAULT_TOP){ const p=P.find(x=>x.id===id); if(p&&!picked.includes(p)) picked.push(p); }
+  for(const p of P) if(!picked.includes(p)) picked.push(p);
+  drawTop(picked);
+}
+fillTop([]);
+if(CONFIG.LEAD_ENDPOINT) fetch(CONFIG.LEAD_ENDPOINT+"?top=5").then(r=>r.json()).then(d=>fillTop((d.top||[]).map(x=>x.name))).catch(()=>{});
+$("chips").addEventListener("click",e=>{ const b=e.target.closest("[data-id]"); if(!b) return; const p=P.find(x=>x.id===b.dataset.id); $("q").value=p.name; select(p.name,p); });
 $("again").addEventListener("click",startOver);
+needPick();
 
 /* link thẳng tới dự án: ?p=op2 hoặc ?q=ten du an */
 const pp=params.get("p"), pq=params.get("q");
