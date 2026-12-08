@@ -78,6 +78,13 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:4px 0 6px}
 .bar i{display:block;height:100%;border-radius:5px;transition:width .8s ease}
 .row p{font-size:15px;color:var(--mute);margin:0}
+.rgrp{font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:4px}
+.row.na .hd b{color:var(--mute);font-size:13.5px}
+.row.na p{font-size:14px}
+.vtsel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.vtsel select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.gates{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gates span{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
 .mets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .mets span{font-size:13.5px;background:color-mix(in srgb,var(--brown) 9%,transparent);border-radius:6px;padding:2px 8px}
 .mets b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -191,7 +198,7 @@ td.n{white-space:nowrap}
  <div class="wrap grid">
   <div>
    <h1>Dự án này có đáng xuống tiền? Chấm điểm trên thang 100</h1>
-   <p class="lead">Nhập tên dự án. Bạn nhận điểm 0–100 cho từng tiêu chí: giá so với khu vực, số lượng và độ khan hiếm, thanh khoản, tiềm năng tăng giá, dòng sản phẩm, pháp lý, dòng tiền khi lãi suất cao. Mỗi điểm kèm lý do và con số, cuối cùng là kết luận có nên mua hay không.</p>
+   <p class="lead">Nhập tên dự án. Bạn nhận phiếu chấm theo đúng mục đích (ở, đầu tư, tích lũy): điểm 0–100 cho giá vốn, khan hiếm, thanh khoản thực tế, tiềm năng tăng giá, dòng căn, pháp lý và chủ đầu tư, dòng tiền khi lãi suất cao, cùng danh sách tiêu chí cần khảo sát tại chỗ. Mỗi điểm kèm lý do và con số, cuối cùng là kết luận có nên mua hay không.</p>
    <form class="search" id="sform">
     <input type="text" id="q" placeholder="Gõ tên dự án, ví dụ: ocean, cao xa la, ha long…" autocomplete="off" aria-label="Tên dự án" aria-controls="sug" aria-autocomplete="list">
     <button class="btn" type="submit">Tìm dự án</button>
@@ -300,6 +307,8 @@ td.n{white-space:nowrap}
 </div></footer>
 
 <script src="data/projects.js"></script>
+<script src="data/projects-2.js"></script>
+<script src="data/projects-q15.js"></script>
 <script>
 {
 /* ===== CẤU HÌNH: điền trước khi gửi link cho khách ===== */
@@ -321,7 +330,7 @@ const CONFIG = {
 const KIND = ["Cao tầng (chung cư)","Thấp tầng","Chưa xác định"];
 const UNIT_HIGH = ["Studio","1PN","1PN+","2PN","2PN+","3PN","3PN+","4PN","Duplex","Penthouse","Dual key","Sky villa"];
 const UNIT_LOW = ["Liền kề","Shophouse","Song lập","Đơn lập","Tứ lập","Dinh thự, biệt thự lớn"];
-const GOAL = ["Đầu tư tăng giá","Mua cho thuê","Mua để ở"];
+const GOAL = ["Đầu tư tăng giá","Mua cho thuê","Mua để ở","Tích lũy dài hạn"];
 const HOLD = ["Dưới 1 năm","1–3 năm","3–5 năm","Trên 5 năm"];
 const BUDGET = ["Dưới 3 tỷ","3–7 tỷ","7–15 tỷ","15–30 tỷ","Trên 30 tỷ"];
 const LOAN = ["Không vay","Dưới 30%","30–50%","Trên 50%"];
@@ -333,23 +342,93 @@ const GEN_HIGH = ["chung cu","can ho","can nho"];
 const GEN_LOW = ["thap tang","biet thu"];
 
 const CRIT = [
- {k:"gia",n:"Giá so với khu vực",w:20,d:"Giá sơ cấp và thứ cấp so với dự án cùng phân khúc, cùng chuẩn bàn giao và thời gian nhận nhà."},
- {k:"khan",n:"Số lượng sản phẩm và độ khan hiếm",w:15,d:"Quy mô dự án so với nguồn cung thị trường, hàng còn lại so với tổng quỹ, số sản phẩm cùng tầm giá quanh đó."},
- {k:"tk",n:"Thanh khoản",w:20,d:"Bán lại cho ai, ai thuê, tỷ lệ người ở thực và tốc độ hấp thụ."},
+ {k:"gia",n:"Giá vốn so với khu vực",w:20,d:"Giá sơ cấp và thứ cấp so với dự án cùng phân khúc, cùng chuẩn bàn giao và thời gian nhận nhà."},
+ {k:"khan",n:"Khan hiếm dự án / nguồn cung thay thế",w:15,d:"Quy mô dự án so với nguồn cung thị trường, hàng còn lại so với tổng quỹ, số sản phẩm cùng tầm giá quanh đó."},
+ {k:"tk",n:"Thanh khoản thực tế",w:20,d:"Bán lại cho ai, ai thuê, tỷ lệ người ở thực và tốc độ hấp thụ."},
  {k:"tang",n:"Tiềm năng tăng giá",w:15,d:"Hạ tầng có mốc hoàn thành cụ thể, nhu cầu mua lại, khoảng cách giá với khu lân cận."},
  {k:"sp",n:"Dòng sản phẩm nên mua",w:5,d:"Có dòng sản phẩm tổng giá vừa túi số đông, dễ bán lại, dễ cho thuê hay không."},
- {k:"phap",n:"Pháp lý, chủ đầu tư, tiến độ",w:10,d:"Đủ điều kiện bán chưa, thời gian nhận nhà, uy tín chủ đầu tư, rủi ro điều chỉnh dự án."},
+ {k:"phap",n:"Pháp lý, uy tín chủ đầu tư, tiến độ",w:10,d:"Đủ điều kiện bán chưa, thời gian nhận nhà, uy tín chủ đầu tư, rủi ro điều chỉnh dự án."},
  {k:"dong",n:"Dòng tiền và sức chịu lãi suất",w:15,d:"Lợi suất cho thuê so với lãi vay thả nổi 12–14%/năm, chi phí nắm giữ khi thị trường đi ngang."}
 ];
 
-const DATA = window.DXT_DATA || {updated:"",MKT:[],projects:[]};
+/* ===== Bộ phiếu 15 tiêu chí của Nguyễn Tâm (file Bo_tieu_chi_cham_diem_BDS_Nguyen_Tam.xlsx) =====
+   Mỗi tiêu chí 100 điểm, trọng số bằng nhau. "m" = lấy điểm tạm từ tiêu chí cùng nội dung trong CRIT.
+   Tiêu chí chưa có căn cứ để trống, không chấm 0. Điểm bình quân chỉ hiện khi đủ 15 tiêu chí.
+   Muốn chấm tay cho một dự án: thêm vào dự án khóa q15:{vitri:[80,"lý do"], ...}. */
+const QC = {
+ phap:{n:"Pháp lý và quyền sở hữu",m:"phap",d:"Hồ sơ sở hữu; điều kiện giao dịch; thế chấp; thời hạn; hạn chế chuyển nhượng; quy hoạch. Kiểm tra giấy tờ gốc."},
+ cdt:{n:"Uy tín chủ đầu tư / bên bán",by:"phap",d:"Năng lực thực hiện, lịch sử bàn giao, tranh chấp, nghĩa vụ tài chính; nếu tài sản hiện hữu, kiểm tra bên bán và hồ sơ tài sản."},
+ von:{n:"Dòng tiền và sức chịu lãi suất",m:"dong",d:"Vốn tự có, lịch thanh toán, quỹ dự phòng; thử lãi suất 13–16%, thu nhập giảm 30%, không bán được 12–24 tháng."},
+ vitri:{n:"Vị trí và kết nối",d:"Thời gian di chuyển thực tế đến nơi làm việc, trung tâm, nút giao; kiểm tra giờ cao điểm và phương án di chuyển thay thế."},
+ cong:{n:["Dòng căn và công năng","Dòng sản phẩm và công năng"],m:"sp",d:["Studio, 1PN, 1PN+, 2PN, 2PN+, 3PN trở lên: diện tích sử dụng, số phòng, layout, ánh sáng, thông gió, phù hợp nhu cầu.","Shop/shophouse, liền kề, song lập, đơn lập hoặc đất nền: diện tích đất, mặt tiền, số tầng, công năng, khả năng xây dựng/cải tạo."]},
+ vtcan:{n:["Chất lượng vị trí căn","Vị trí lô / căn và chất lượng đất"],d:["Tòa, tầng, trục, hướng, view, tiếng ồn, nắng nóng, phòng rác, thang máy; phần giá trả thêm cho căn đẹp có hợp lý không.","Mặt đường, chiều rộng đường, hình thửa, hướng, lô góc, tiếp cận, cao độ, ngập, tiếng ồn, hành lang kỹ thuật; khảo sát tại chỗ."]},
+ noi:{n:["Tiện ích nội khu","Tiện ích và hạ tầng nội khu"],d:["Công viên, hồ bơi, sân chơi, an ninh, mật độ, thang máy, bãi đỗ ô tô/xe máy, khả năng sử dụng và chi phí.","Điện, nước, thoát nước, đường nội khu, đỗ xe, an ninh, cảnh quan, công viên; chất lượng sử dụng thực tế."]},
+ ngoai:{n:"Tiện ích ngoại khu",d:"Trường học, bệnh viện, chợ, siêu thị, giao thông công cộng; khoảng cách và khả năng sử dụng thực tế."},
+ xd:{n:["Xây dựng và vận hành chung cư","Chất lượng xây dựng và quản lý"],d:["Vật liệu, bàn giao, chống thấm, cách âm, PCCC, quản lý, bảo trì, quỹ bảo trì, tốc độ xuống cấp.","Kết cấu, móng, chống thấm, hoàn thiện, hệ thống kỹ thuật; với đất nền kiểm tra hạ tầng và khả năng xây dựng hợp pháp."]},
+ cd:{n:"Cộng đồng cư dân",d:"An ninh, nếp sống, tiếng ồn, môi trường, mức độ gắn kết; khảo sát thực tế, không suy đoán theo thu nhập."},
+ lapnay:{n:"Tỷ lệ lấp đầy hiện tại",d:"Tỷ lệ có người ở thực / mặt bằng hoạt động; khảo sát nhiều khung giờ; phân biệt căn đã bán và căn có người ở."},
+ laptl:{n:"Khả năng lấp đầy tương lai",d:"Tiến độ bàn giao, dân số, việc làm, tiện ích vận hành, tốc độ dịch chuyển dân cư; đánh giá theo kịch bản."},
+ gia:{n:"Giá vốn so với khu vực",m:"gia",d:"So giá giao dịch tài sản tương đương về vị trí, pháp lý, diện tích, thời điểm; tính chiết khấu, thuế phí, nội thất, chi phí vốn."},
+ cpsh:{n:"Chi phí sở hữu lâu dài",d:"Phí quản lý, gửi xe, bảo trì, sửa chữa, thuế, nội thất, chi phí cơ hội; ước tính tổng chi phí theo thời gian nắm giữ."},
+ tk:{n:"Thanh khoản thực tế",m:"tk",note:"điểm tạm dựa trên số tin rao và giá thuê, chưa có số giao dịch thành công",d:"Số giao dịch thành công; thời gian bán; mức giảm để bán; nguồn cung rao; tệp khách mua lại. Không dùng số tin rao thay giao dịch."},
+ rr:{n:"Rủi ro còn lại",d:"Môi trường, thiên tai, tranh chấp, tiến độ, tập trung tài sản; chấm cao khi rủi ro thấp hoặc có biện pháp kiểm soát."},
+ chuky:{n:"Chu kỳ và thời điểm mua",d:"Sức mua, giao dịch, hàng cắt lỗ được hấp thụ, sức ép bán, chính sách mở bán, lợi thế đàm phán; không mặc định thị trường giảm là đáy."},
+ tang:{n:"Tiềm năng tăng giá",m:"tang",d:"Động lực dân số, việc làm, thu nhập, hạ tầng, nhu cầu thật; kỳ vọng đã vào giá chưa; kịch bản tăng/đi ngang/giảm."},
+ khanda:{n:"Khan hiếm dự án / nguồn cung thay thế",m:"khan",d:"Quỹ đất và số dự án tương đương; nguồn cung dự kiến 1–5 năm; khan hiếm phải đi kèm nhu cầu thật."},
+ khancan:{n:["Khan hiếm và sức cầu dòng căn","Khan hiếm và sức cầu dòng sản phẩm"],d:["Số căn theo loại, tòa, layout, view; tỷ trọng nguồn cung; nhu cầu ở/thuê/mua lại theo tổng tiền.","Số lượng shop, liền kề, song lập, đơn lập, lô góc, mặt tiền; quỹ đất thay thế; nhu cầu thật theo tổng tiền."]},
+ thue:{n:"Dòng tiền cho thuê ròng",d:"Giá thuê thực tế, tỷ lệ trống, chi phí quản lý, sửa chữa, thuế; lợi suất ròng trên tổng giá vốn; thử trống 6–12 tháng."},
+ qh:{n:"Quy hoạch và hạ tầng tương lai",d:"Văn bản phê duyệt, vốn, tiến độ thực hiện; tác động lên kết nối và giá trị; kiểm tra rủi ro quy hoạch bất lợi."},
+ kd:{n:"Khả năng kinh doanh / khai thác mặt bằng",d:"Lưu lượng người qua lại, cư dân thực, mặt bằng trống, tiếp cận và đỗ xe, giá thuê; nhà ở thuần túy đánh giá nhu cầu thuê."},
+ giugia:{n:"Khả năng giữ giá dài hạn",d:"Giá trị sử dụng, khả năng thay thế, tốc độ xuống cấp, nhu cầu bền vững, sức chịu qua nhiều chu kỳ."}
+};
+const Q15 = {
+ "Ở":{hi:"phap von vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk rr",lo:"phap von vitri cong vtcan noi ngoai xd cd lapnay laptl gia cpsh tk rr"},
+ "Đầu tư":{hi:"phap cdt gia chuky tk tang khanda khancan cong vtcan von thue qh laptl rr",lo:"phap cdt gia chuky tk tang khanda khancan cong vtcan von thue qh kd rr"},
+ "Tích lũy":{hi:"phap cdt vitri khanda khancan giugia tang qh gia tk von thue xd laptl rr",lo:"phap cdt vitri khanda khancan giugia tang qh gia tk von thue xd laptl rr"}
+};
+const goalForm = g => g==="Mua để ở"?"Ở":g==="Tích lũy dài hạn"?"Tích lũy":"Đầu tư";
+
+const DATA = window.DXT_DATA ||{updated:"",MKT:[],projects:[]};
 const MKT = DATA.MKT, P = DATA.projects;
 const UPD = DATA.updated ? DATA.updated.split("-").reverse().join("/") : "";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[đĐ]/g,"d").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
-const total = p => Math.round(CRIT.reduce((a,c)=>a+p.s[c.k][0]*c.w,0)/100);
+/* ===== Chấm theo phiếu 15 tiêu chí, trọng số bằng nhau (cách 2) =====
+   Điểm tổng = trung bình các tiêu chí của phiếu đã có điểm; tiêu chí chưa có căn cứ bỏ ra, không chấm 0. */
+const KHAN = {"Studio":45,"1PN":50,"1PN+":50,"2PN":60,"2PN+":65,"3PN":75,"3PN+":75,"4PN":80,"Duplex":75,"Penthouse":75,"Sky villa":75,"Dual key":70,
+  "Liền kề":50,"Shophouse":65,"Song lập":70,"Tứ lập":65,"Đơn lập":75,"Dinh thự, biệt thự lớn":75};
+const VT_DIR = {"Đông Nam":[95,"mát quanh năm, đón gió nồm, nắng sáng dịu"],"Nam":[90,"mát, ít nắng gắt"],"Đông":[85,"đón nắng bình minh, chiều mát"],
+  "Bắc":[70,"không nắng gắt nhưng lạnh, gió mùa đông bắc"],"Đông Bắc":[70,"nắng sáng, mùa đông đón gió lạnh"],"Tây Nam":[60,"nắng chiều, mùa hè khá nóng"],
+  "Tây Bắc":[45,"nắng chiều gắt, mùa đông gió lạnh"],"Tây":[40,"nắng chiều hoàng hôn gắt, nóng nhất"]};
+const VT_FLOOR = {"Tầng 1–5":[55,"gần mặt đất, ồn và bụi hơn, view hạn chế"],"Tầng 6–12":[80,"ít bụi, đi thang nhanh, thoát hiểm dễ"],"Tầng 13–25":[90,"thoáng, ít ồn bụi, thang máy vẫn nhanh"],
+  "Tầng 26–35":[80,"view đẹp, chờ thang lâu hơn"],"Trên tầng 35":[70,"view rộng nhưng chờ thang lâu, gió mạnh, thoát hiểm khó"],"Sát mái":[60,"hấp nhiệt mái, rủi ro thấm"]};
+const VT_LOT = {"Góc 2 mặt tiền":[90,"hai mặt thoáng, dễ kinh doanh"],"Mặt trục đường chính":[85,"dễ tiếp cận, khai thác tốt, ồn hơn"],"Nội khu, gần công viên":[80,"yên tĩnh, cảnh quan tốt"],
+  "Nội khu thường":[70,"yên tĩnh, ít lợi thế"],"Gần trạm điện, điểm rác":[50,"khó bán lại, ảnh hưởng sinh hoạt"]};
+const VT_VIEW = {"Hồ, sông, biển":[90,"view mặt nước thoáng, giữ giá tốt"],"Công viên, nội khu thoáng":[85,"xanh, yên tĩnh, thoáng"],"Thành phố, nhìn xa thoáng":[80,"thoáng, ít bị che chắn"],
+  "Đường lớn, nút giao":[60,"thoáng nhưng ồn, bụi"],"Nội khu kín, sát tòa đối diện":[55,"ít riêng tư, thiếu sáng"],"Gần trạm điện, bãi rác, công trường":[40,"ảnh hưởng sinh hoạt, khó bán lại"]};
+let vtSel = {dir:"",pos:"",view:""};
+function scoresOf(p){
+  const sel=selection(), c=contact||{}, form=goalForm(c.goal), kd=kindOf(p,sel), i=kd==="hi"?0:1;
+  const keys=Q15[form][kd].split(" "), man=p.q15||{}, S={};
+  for(const k of keys){
+    const m=QC[k].m;
+    if(k==="khancan"){
+      const units=(kd==="hi"?c.unitHigh:c.unitLow)||[], def=kd==="hi"?["2PN"]:["Liền kề"], u=units.length?units:def;
+      const v=Math.round(u.reduce((a,x)=>a+(KHAN[x]||60),0)/u.length);
+      S[k]=[v,`${units.length?"Dòng bạn chọn":"Chưa chọn dòng, tạm tính theo "+def[0]}: ${u.join(", ")}. Căn nhỏ, 2PN và liền kề chiếm phần lớn quỹ hàng các đại đô thị (ví dụ Ocean Park 3 phân khu Vịnh Tây có 738/938 căn liền kề; Lumière Bayfront 2PN chiếm tỷ trọng lớn nhất) nên ít khan hiếm; căn lớn, song lập, đơn lập ít hơn nhưng tệp mua hẹp hơn vì tổng tiền cao.`];
+    } else if(k==="vtcan"){
+      const a=VT_DIR[vtSel.dir], b=(kd==="hi"?VT_FLOOR:VT_LOT)[vtSel.pos], v=VT_VIEW[vtSel.view], got=[a,b,v].filter(Boolean);
+      S[k]=got.length?[Math.round(got.reduce((x,y)=>x+y[0],0)/got.length),[a?`Hướng ${vtSel.dir}: ${a[1]}`:"",b?`${vtSel.pos}: ${b[1]}`:"",v?`View ${vtSel.view.toLowerCase()}: ${v[1]}`:""].filter(Boolean).join(". ")+". Điểm = trung bình các mục đã chọn."]:null;
+    } else if(m){ S[k]=p.s[m]; }
+    else if(k==="cdt") S[k]=man.cdt||null;
+    else S[k]=man[k]||null;
+  }
+  const got=keys.filter(k=>S[k]), t=got.length?Math.round(got.reduce((a,k)=>a+S[k][0],0)/got.length):0;
+  return {form,kd,i,keys,S,t,n:got.length};
+}
+const total = p => scoresOf(p).t;
 const verdict = t => t>=75?"Nên mua":t>=65?"Nên mua chọn lọc":t>=50?"Cân nhắc: chọn đúng căn":"Cân nhắc kỹ: ưu tiên vốn tự có";
 const colorOf = t => t>=75?"var(--ok)":t>=65?"var(--brown)":t>=50?"var(--warn)":"var(--bad)";
 const vColor = t => t>=65?"var(--ok)":"var(--warn)";
@@ -424,14 +503,30 @@ function renderCard(p){
   const sel=selection();
   const nsrc=(p.src||[]).length+(DATA.marketSrc||[]).length;
   $("dialrow").innerHTML = dial(t)+`<div><div class="small">${esc(p.place)}</div><h2 style="margin:2px 0 4px">${esc(p.name)}</h2><div class="verdict" style="color:${vColor(t)}">${esc(verdict(t))}</div><span class="tag">Đối chiếu ${nsrc} nguồn số liệu</span><span class="tag">Cập nhật ${esc(UPD)}</span></div>`;
-  $("rows").innerHTML = CRIT.map(c=>{const [v,why,m]=p.s[c.k];const mm=(m||[]).filter(x=>relevant(x[0]+" "+x[1],sel));return `<div class="row"><div class="hd"><span>${esc(c.n)}</span><b>${v}/100</b></div><div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div><p>${esc(why)}</p><div class="mets">${mm.map(x=>`<span>${esc(x[0])}: <b>${esc(x[1])}</b></span>`).join("")}</div></div>`}).join("");
+  /* phiếu theo mục đích khách chọn (chưa chọn thì dùng phiếu Đầu tư) và loại hình; 15 tiêu chí chia đều */
+  const c=contact||{}, {form,kd,i,keys,S,n}=scoresOf(p);
+  const nm=k=>{const n=QC[k].n;return Array.isArray(n)?n[i]:n}, ds=k=>{const d=QC[k].d;return Array.isArray(d)?d[i]:d};
+  const opts=(o,v,ph)=>`<option value="">${ph}</option>`+Object.keys(o).map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
+  const rows=keys.map(k=>{
+    const sc=S[k], tip=k==="vtcan"?`<div class="vtsel"><select data-vt="dir" aria-label="Hướng căn">${opts(VT_DIR,vtSel.dir,"Chọn hướng")}</select><select data-vt="pos" aria-label="${kd==="hi"?"Tầng":"Vị trí lô"}">${opts(kd==="hi"?VT_FLOOR:VT_LOT,vtSel.pos,kd==="hi"?"Chọn tầng":"Chọn vị trí lô")}</select><select data-vt="view" aria-label="View">${opts(VT_VIEW,vtSel.view,"Chọn view")}</select></div>`:"";
+    const ab=s=>esc(String(s||"").replace(/~\s?/g,"khoảng "));
+    if(!sc) return `<div class="row na"><div class="hd"><span>${esc(nm(k))}</span><b>${k==="chuky"?"Đang hoàn thiện":"Chưa chấm"}</b></div>${tip}<p>${k==="vtcan"?"Chọn hướng, tầng (vị trí lô) và view của căn bạn quan tâm để chấm. ":""}Kiểm tra: ${esc(ds(k))}</p></div>`;
+    const [v,why,m]=sc, mm=(m||[]).filter(x=>relevant(x[0]+" "+x[1],sel));
+    const note=k==="tk"?` <i style="font-style:normal">Điểm dựa trên số tin rao và giá thuê, chưa có số giao dịch thành công.</i>`:"";
+    return `<div class="row"><div class="hd"><span>${esc(nm(k))}</span><b>${v}/100</b></div><div class="bar"><i style="width:0;background:${colorOf(v)}" data-w="${v}%"></i></div>${tip}<p>${ab(why)}${note}</p>${mm.length?`<div class="mets">${mm.map(x=>`<span>${ab(x[0])}: <b>${ab(x[1])}</b></span>`).join("")}</div>`:""}</div>`}).join("");
+  const tl=kd==="hi"?"cao tầng":"thấp tầng";
+  const fin=c.loan==="Không vay"||c.loan==="Dưới 30%"?"Đạt (vay "+c.loan.toLowerCase()+")":c.loan==="30–50%"?"Cần thử lãi suất 13–16%":c.loan==="Trên 50%"?"Cần kiểm tra kỹ (vay trên 50%)":"Chưa xác minh";
+  $("rows").innerHTML = `<div class="small">Phiếu mua ${esc(form.toLowerCase())} – ${tl}, bộ tiêu chí Nguyễn Tâm: ${keys.length} tiêu chí, mỗi tiêu chí 100 điểm, trọng số bằng nhau. Điểm tổng ${t}/100 là trung bình ${n}/${keys.length} tiêu chí đã chấm; tiêu chí chưa có căn cứ để trống, không chấm 0. Pháp lý hoặc tài chính không đạt thì dừng giao dịch dù điểm cao.<div class="gates"><span>Pháp lý: Đạt ở cấp dự án (chủ đầu tư lớn), vẫn kiểm tra hồ sơ căn</span><span>Tài chính: ${esc(fin)}</span></div></div>`
+   +rows+`<p class="small" style="margin:0">Điểm chấm theo thang cố định từ Google Maps, giá rao bán và cho thuê, biểu phí từ trang môi giới, báo chí và lịch sử các dự án trước của chủ đầu tư. Giá là giá rao, chưa phải giá giao dịch; không cam kết tăng giá hay lợi suất. ${esc(CONFIG.ADVISOR)} sẽ kiểm tra căn cụ thể khi tư vấn cho bạn.</p>`;
+  $("rows").querySelectorAll("[data-vt]").forEach(s=>s.onchange=()=>{vtSel[s.dataset.vt]=s.value; renderCard(p); if(!$("card").classList.contains("locked")) renderReport(p);});
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w)));
 }
 
 function renderReport(p){
   const t=total(p);
-  const sorted=[...CRIT].sort((a,b)=>p.s[b.k][0]-p.s[a.k][0]);
-  $("ctitle").textContent = `Kết luận cho ${p.name} · ${t}/100 · điểm mạnh nhất: ${sorted[0].n.toLowerCase()} (${p.s[sorted[0].k][0]}) · cần lưu ý: ${sorted[6].n.toLowerCase()} (${p.s[sorted[6].k][0]})`;
+  const sc=scoresOf(p), nmq=k=>{const n=QC[k].n;return (Array.isArray(n)?n[sc.i]:n).toLowerCase()};
+  const sorted=sc.keys.filter(k=>sc.S[k]).sort((a,b)=>sc.S[b][0]-sc.S[a][0]), lo=sorted[sorted.length-1];
+  $("ctitle").textContent = `Kết luận cho ${p.name} · ${t}/100 · điểm mạnh nhất: ${nmq(sorted[0])} (${sc.S[sorted[0]][0]}) · cần lưu ý: ${nmq(lo)} (${sc.S[lo][0]})`;
   $("cbig").textContent = p.big; $("cbig").style.color = vColor(t);
   $("ctext").textContent = p.text;
   const c=contact||{}, sel=selection(), lab={ok:"Nên mua",warn:"Cân nhắc",bad:"Không ưu tiên"};
@@ -475,6 +570,14 @@ function renderReport(p){
   $("rsrc").innerHTML = p.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("")+(DATA.marketSrc||[]).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
   $("ctamsg").textContent=""; $("handoff").classList.add("hide");
   $("report").classList.remove("hide");
+}
+
+/* loại hình dùng cho phiếu: theo lựa chọn của khách; chưa chọn thì đoán theo sản phẩm của dự án */
+function kindOf(p,sel){
+  if(sel) return sel.high||!sel.low?"hi":"lo";
+  const k=p.buy.map(([,x])=>keysIn(x));
+  const lo=k.filter(x=>x.sl.length||x.gl).length, hi=k.filter(x=>(x.sh.length||x.gh)&&!(x.sl.length||x.gl)).length;
+  return lo>hi?"lo":"hi";
 }
 
 /* mỗi lần mở hoặc tải lại trang là một lượt mới: chỉ điền sẵn họ tên, email, SĐT */

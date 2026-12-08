@@ -5,7 +5,7 @@
    để trang tự lọc theo lựa chọn của khách.
    comp = [[tên dự án xung quanh, loại hình, mức giá, so với dự án đang xem: "cao"|"ngang"|"thap"|"tk", vì sao, vị trí]] */
 window.DXT_DATA = {
-updated: "2026-12-05",
+updated: "2026-12-08",
 MKT: [
  ["Chung cư sơ cấp Hà Nội, Q3/2026","Trung bình toàn TP","86 tr/m²","CBRE; nội đô ~102 tr/m²"],
  ["Chung cư thứ cấp Hà Nội, Q3/2026","Giá chào","~60 tr/m²","CBRE"],
@@ -47,7 +47,7 @@ projects: [
     sp:[75,"2PN là dòng có nhiều người mua nhất; 1PN+1 hợp cho thuê chuyên gia.",[["Căn nhỏ nhất","từ ~6,33 tỷ (1PN)"]]],
     phap:[75,"Masterise có uy tín về chất lượng bàn giao. Hợp đồng mua bán dự kiến từ 10/2026; một số nguồn ghi bàn giao 2030.",[["Chờ nhận nhà","~2,5 năm"]]],
     dong:[55,"Chưa có dòng tiền trong khoảng 2,5 năm. Theo phương án tham khảo: 10% khi ký hợp đồng, 70% khi ngân hàng giải ngân, nên nếu vay sẽ trả lãi sớm. Lợi suất thuê căn hộ cao cấp nội đô thường dưới 4% (cần xác minh).",[["Lãi vay thả nổi","12–14%/năm"]]]},
- big:"Mua chọn lọc: hợp người ở thực và giữ tài sản dài hạn, không hợp mua để bán nhanh.",
+ big:"Nên mua chọn lọc: hợp người ở thực và giữ tài sản dài hạn, không hợp mua để bán nhanh.",
  text:"Điểm mạnh là sự khan hiếm của đất nội đô và tệp người mua lại có tiền thật. Điểm yếu là giá vào đã cao hơn mặt bằng và phải chờ đến 2029. Nên chọn phương án thanh toán sớm nếu có vốn.",
  fit:{"Đầu tư tăng giá":"Không phải hàng lướt sóng. Chỉ hợp nếu nắm giữ đến sau bàn giao.","Mua cho thuê":"1PN+1 cho thuê chuyên gia được, nhưng lợi suất thấp; tính đủ thời gian chờ 2,5 năm.","Mua để ở":"Phù hợp nếu làm việc ở nội đô phía Tây Nam và chấp nhận chờ nhận nhà."},
  buy:[["ok","2PN: nhóm khách ở thực đông nhất, dễ bán lại nhất."],["ok","1PN+1 cho thuê chuyên gia, nhân sự văn phòng."],["warn","3PN+1 cho khách ở thực tài chính mạnh; không ưu tiên để bán nhanh."]],
@@ -102,7 +102,7 @@ projects: [
     sp:[55,"Liền kề 6–8 tỷ là dòng dễ bán nhất; các dòng lớn hơn khó thoát hàng.",[["Liền kề nên xem","6–8 tỷ"]]],
     phap:[65,"Sở Xây dựng đã xác nhận đủ điều kiện bán nhà hình thành trong tương lai cho đợt đầu. Mốc tiến độ giữa các nguồn còn lệch.",[["Xác nhận bán","Thông báo 214/SXD"]]],
     dong:[30,"Không có tiền thuê trong vài năm đầu; vay 70–80% ở lãi thả nổi 12–14%/năm là rủi ro lớn.",[["Ví dụ vay 5 tỷ ở 13%","~54 tr/tháng tiền lãi"]]]},
- big:"Cân nhắc kỹ: phù hợp khi dùng vốn tự có, ưu tiên liền kề 6–8 tỷ.",
+ big:"Cân nhắc, chọn đúng căn: liền kề 6–8 tỷ, ưu tiên vốn tự có.",
  text:"Giá vào hấp dẫn và mở bán sôi động. Điểm cần lưu ý là nguồn cung rất lớn và người mua chủ yếu là nhà đầu tư, nên khi lãi suất cao, nhóm này chịu áp lực bán nhiều nhất. Dùng vốn tự có và giữ 3–5 năm sẽ an toàn hơn.",
  fit:{"Đầu tư tăng giá":"Chỉ với tiền nhàn rỗi, giữ 3–5 năm.","Mua cho thuê":"Không phù hợp trong vài năm tới.","Mua để ở":"Chỉ hợp nếu sống, làm việc tại Quảng Ninh."},
  buy:[["ok","Liền kề tổng giá 6–8 tỷ ở phân khu đầu, gần đại lộ và tiện ích sớm."],["warn","Shophouse trục chính nếu chấp nhận nắm giữ 3–5 năm."],["bad","Vay 70–80% theo chính sách: rủi ro lãi suất quá cao."]],
@@ -119,7 +119,7 @@ projects: [
     sp:[50,"Chưa có bảng hàng để chọn dòng; định hướng là liền kề tổng giá thấp.",[["Liền kề nên chờ","14–20 tỷ"]]],
     phap:[35,"Chưa mở bán lẻ; bán buôn sớm nhất cuối 2026 – đầu 2027. Theo Viettimes, dự án vừa điều chỉnh tên, quy mô, tiến độ toàn dự án đến 2036.",[["Mở bán lẻ","Chưa có lịch"],["Tiến độ toàn dự án","đến 2036"]]],
     dong:[30,"Giai đoạn đầu không có dòng tiền thuê; phải gồng vốn đến khi khu hình thành.",[["Tiền thuê","0 trong vài năm đầu"]]]},
- big:"Cân nhắc kỹ: theo dõi sát, chuẩn bị vốn và chọn căn khi có bảng giá chính thức.",
+ big:"Cân nhắc, chọn đúng căn: theo dõi sát, chuẩn bị vốn và chọn căn khi có bảng giá chính thức.",
  text:"Tiềm năng hạ tầng lớn nhất nhóm. Hiện dự án chưa có bảng giá chính thức, chưa có lịch mở bán lẻ và vừa điều chỉnh tiến độ, nên khoản đặt chỗ lúc này chưa gắn với hợp đồng mua bán. Giai đoạn đầu thường có giá tốt nhất, vì vậy nên chuẩn bị vốn từ bây giờ.",
  fit:{"Đầu tư tăng giá":"Đáng theo dõi nhất, nhưng chỉ vào khi có bảng giá và hợp đồng rõ.","Mua cho thuê":"Không phù hợp.","Mua để ở":"Không phù hợp trong 3–5 năm tới."},
  buy:[["warn","Chờ bảng giá chính thức rồi mới chọn căn."],["ok","Khi mở bán: liền kề đường 17 m hoặc gần sân vận động, tổng giá 14–20 tỷ."],["bad","Đơn lập, căn diện tích lớn ở đợt đầu."]],
