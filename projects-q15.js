@@ -102,9 +102,25 @@ const Q={
 70,
 "Thị trường căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026) (đang có lợi thế đàm phán). Masterise đang hỗ trợ lãi 0% giai đoạn đầu, trần lãi khoảng 7,5%/năm 24 tháng tiếp theo, miễn phí quản lý; lợi thế đàm phán qua chính sách chủ đầu tư. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+55,
+"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+50,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -135,7 +151,7 @@ const Q={
 ],
 "qh": [
 80,
-"Cầu Ngọc Hồi và cầu Hồng Hà trên Vành đai 4 có quyết định đầu tư, vốn và mốc 2027."
+"Cầu Ngọc Hồi (Vành đai 3,5) và cầu Mễ Sở (Vành đai 4) có quyết định đầu tư, vốn và mốc 2027."
 ],
 "xd": [
 75,
@@ -198,7 +214,7 @@ const Q={
 ],
 "qh": [
 80,
-"Hưởng cùng Vành đai 4 và cầu Ngọc Hồi như Ocean Park 2."
+"Hưởng cùng cầu Mễ Sở (Vành đai 4) và cầu Ngọc Hồi như Ocean Park 2, mốc 2027."
 ],
 "xd": [
 75,
@@ -267,9 +283,25 @@ const Q={
 65,
 "Giá rao giảm khoảng 1,7% trong 12 tháng. Chính sách từ 19/11/2026: chiết khấu 7,5%, vay 70–80%. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+55,
+"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+50,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -300,15 +332,35 @@ const Q={
 ],
 "qh": [
 80,
-"Cầu Ngọc Hồi, Vành đai 4 và sân vận động lớn có quyết định đầu tư; tiến độ dự án kéo dài tới 2036."
+"Cầu Ngọc Hồi (mốc 7/2027) và sân vận động Trống Đồng (dự kiến 7/2027) đang xây; tiến độ dự án kéo dài tới 2036."
 ],
 "xd": [
 70,
 "Vinhomes bàn giao theo chuẩn các dự án trước; dự án này chưa bàn giao nên chưa kiểm chứng."
 ],
+"chuky": [
+50,
+"Chưa mở bán lẻ, chưa có giá giao dịch để so; chấm trung tính. Không mặc định giá giảm là đáy."
+],
+"noi": [
+55,
+"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+50,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1180,6 +1232,18 @@ const Q={
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
 ],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+60,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+],
 "_small": 0
 },
 "mga": {
@@ -1219,9 +1283,25 @@ const Q={
 70,
 "Thị trường căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026) (đang có lợi thế đàm phán). Masterise đang hỗ trợ lãi 0% giai đoạn đầu, trần lãi khoảng 7,5%/năm 24 tháng tiếp theo, miễn phí quản lý; lợi thế đàm phán qua chính sách chủ đầu tư. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+70,
+"Tiện ích đã vận hành một phần, phần còn lại đang xây theo quy hoạch."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+60,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1337,6 +1417,18 @@ const Q={
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
 ],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+60,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+],
 "_small": 0
 },
 "mpp": {
@@ -1388,6 +1480,18 @@ const Q={
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
 ],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+60,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
+],
 "_small": 0
 },
 "lsb": {
@@ -1417,7 +1521,7 @@ const Q={
 ],
 "qh": [
 80,
-"Hưởng cầu Ngọc Hồi và cầu Hồng Hà dự kiến 7/2027."
+"Hưởng cầu Ngọc Hồi và cầu Mễ Sở (Vành đai 4), mốc 2027."
 ],
 "xd": [
 80,
@@ -1427,9 +1531,25 @@ const Q={
 70,
 "Thị trường căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026) (đang có lợi thế đàm phán). Masterise đang hỗ trợ lãi 0% giai đoạn đầu, trần lãi khoảng 7,5%/năm 24 tháng tiếp theo, miễn phí quản lý; lợi thế đàm phán qua chính sách chủ đầu tư. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+70,
+"Tiện ích đã vận hành một phần, phần còn lại đang xây theo quy hoạch."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+60,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1460,7 +1580,7 @@ const Q={
 ],
 "qh": [
 80,
-"Hưởng cầu Ngọc Hồi và cầu Hồng Hà dự kiến 7/2027."
+"Hưởng cầu Ngọc Hồi và cầu Mễ Sở (Vành đai 4), mốc 2027."
 ],
 "xd": [
 80,
@@ -1470,9 +1590,25 @@ const Q={
 70,
 "Thị trường căn hộ thứ cấp Hà Nội giảm khoảng 8% so với cùng kỳ (CBRE Q3/2026) (đang có lợi thế đàm phán). Masterise đang hỗ trợ lãi 0% giai đoạn đầu, trần lãi khoảng 7,5%/năm 24 tháng tiếp theo, miễn phí quản lý; lợi thế đàm phán qua chính sách chủ đầu tư. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+70,
+"Tiện ích đã vận hành một phần, phần còn lại đang xây theo quy hoạch."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+60,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -1828,9 +1964,25 @@ const Q={
 55,
 "Giá rao tăng khoảng 16,7% trong 12 tháng (giá đã tăng, mua đuổi giá). Hàng sơ cấp Vinhomes đang có lãi 0% 18–36 tháng hoặc chiết khấu trả sớm (khoảng 11%/năm); lưu ý gói 0% thường cộng thêm vào giá. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+55,
+"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."
+],
 "rr": [
 45,
 "Báo cáo tác động môi trường dự án Làng Vân bị chuyên gia phản biện (RFA 11/2026); địa hình đồi núi ven biển, cần kiểm tra rủi ro sạt lở, bão."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+50,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -2060,9 +2212,25 @@ const Q={
 58,
 "Giá rao tăng khoảng 14,6% trong 12 tháng (giá đã tăng, mua đuổi giá). Chính sách từ 19/11/2026: chiết khấu trả sớm 7,5%, lãi 0% 18–36 tháng (kèm khoản cộng thêm 3,5–19,5% vào giá), vay 70–80%. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+55,
+"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."
+],
 "rr": [
 40,
 "Dự án lấn biển; báo cáo tác động môi trường bị chuyên gia phản biện về xói lở, sụt lún (RFA 11/2026). Kết nối phụ thuộc cầu Cần Giờ và đường Rừng Sác mở rộng, đều chưa xong."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+50,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },
@@ -2103,9 +2271,25 @@ const Q={
 60,
 "Giá rao tăng khoảng 9% trong 12 tháng (giá đã tăng, mua đuổi giá). Hàng sơ cấp Vinhomes đang có lãi 0% 18–36 tháng hoặc chiết khấu trả sớm (khoảng 11%/năm); lưu ý gói 0% thường cộng thêm vào giá. Không mặc định giá giảm là đáy."
 ],
+"noi": [
+55,
+"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."
+],
 "rr": [
 60,
 "Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."
+],
+"lapnay": [
+30,
+"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."
+],
+"cd": [
+50,
+"Chưa bàn giao nên chưa có cộng đồng để khảo sát. Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực."
+],
+"kd": [
+35,
+"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."
 ],
 "_small": 0
 },

@@ -95,3 +95,45 @@ Trang tự hiện phiếu 15 tiêu chí theo mục đích (Ở / Đầu tư / T�
 - File vẫn là JavaScript hợp lệ: `window.DXT_DATA = {...};`, không thiếu dấu phẩy, ngoặc.
 - Mỗi dự án đủ 7 khóa trong `s`: gia, khan, tk, tang, sp, phap, dong.
 - Điểm là số nguyên 0–100.
+
+## Cập nhật 09/12/2026: chủ đầu tư, hạ tầng, giá theo dòng, view
+
+Dữ liệu ở `data/projects-deep.js`. Sửa trong `tools/gen_deep.py` rồi chạy: `python tools/gen_deep.py data/projects-deep.js`.
+
+- **Uy tín chủ đầu tư (cdt)**: chấm theo 5 nhóm, tổng 100 điểm: tài chính 25, lịch sử bàn giao 25, cấp sổ hồng 15, tranh chấp và khiếu nại 15, minh bạch và tầm nhìn 20.
+  - Mỗi chủ đầu tư có hồ sơ: vị thế, thành tựu, tiến độ các dự án trước, sổ hồng, điểm cần lưu ý, tầm nhìn.
+  - Từng dự án được cộng hoặc trừ riêng trong `ADJ`, ví dụ dự án chưa bàn giao, bị phản biện môi trường, cấp sổ chậm.
+- **Tiềm năng tăng giá (tang)**: trung bình của điểm thị trường cũ và điểm hạ tầng. Cách tính điểm hạ tầng:
+  - Nền 45 điểm.
+  - Công trình đang xây, mốc xong đến 2027: +10 nếu cách dưới 5 km, +6 nếu cách dưới 15 km, +3 nếu xa hơn.
+  - Công trình đang xây, mốc xong sau 2027: +6, +4, +2 theo cùng các mức khoảng cách.
+  - Công trình quy hoạch hoặc đề xuất: +2 nếu gần, +1 nếu xa.
+  - Công trình đã đưa vào dùng: +1 nếu cách dưới 5 km (coi như đã vào giá).
+  - Khu công nghiệp, khu công nghệ cao, đại học, sân bay, cảng, trung tâm triển lãm đang hoạt động trong 15 km: +3 mỗi nơi, tối đa +6.
+  - Trần 92 điểm.
+  - Danh sách hạ tầng nằm trong `INFRA`, cũng hiện ở mục "Quy hoạch và hạ tầng tương lai".
+- **Giá vốn (gia) theo dòng khách chọn**:
+  - So với cùng dòng ở các dự án cùng cụm (`CL`). Cụm có dưới 2 dự án để so thì mở rộng ra cùng thành phố.
+  - Căn hộ so theo tổng tiền; thấp tầng có đơn giá đất thì so theo triệu/m² đất.
+  - Thang điểm theo tỷ lệ giá dự án / giá giữa của nhóm so sánh: ≤0,75 được 85; ≤0,9 được 75; ≤1 được 68; ≤1,1 được 60; ≤1,25 được 50; ≤1,5 được 42; cao hơn được 35.
+  - Điểm cuối = trung bình với điểm mặt bằng giá chung của dự án.
+- **Dự án không có số liệu dòng khách chọn**:
+  - Nếu dự án có phân khu chứa dòng đó (`mix`) thì lấy số liệu phân khu, ví dụ Ocean Park 2 lấy Masteri Grand Coast, Lumière SpringBay.
+  - Nếu không, ước theo giá giữa cùng dòng ở các dự án cùng cụm, ghi "khoảng".
+  - Nhận định chung của dự án tự bỏ các câu nói về loại căn khác.
+- **Cho thuê ròng khi thiếu giá thuê**: thử lần lượt các cách sau, ghi rõ nguồn và độ tin cậy.
+  1. Ước theo lợi suất cùng dòng ở dự án cùng cụm, rồi cùng thành phố, rồi vùng khác.
+  2. Thấp tầng không có số liệu cùng dòng: dùng lợi suất thấp tầng có giá thuê, giảm 20%.
+  3. Không có giá dòng này: dùng lợi suất các dòng khác của chính dự án.
+- **Vị trí căn (vtcan)**:
+  - Mỗi dự án có danh sách view riêng (`VIEWS`), lấy theo mặt bằng và ảnh chủ đầu tư công bố. Căn cụ thể vẫn phải xem tại chỗ.
+  - Khách chưa chọn căn thì chấm tạm theo căn trung bình: hướng trung bình, tầng 6–25 hoặc lô nội khu thường, view trung vị của dự án.
+- **Dự án chưa bàn giao**: chấm theo kịch bản thay vì để trống.
+  - Lấp đầy hiện tại: 30.
+  - Cộng đồng: 50, hoặc 60 nếu nằm trong đại đô thị đã có cư dân.
+  - Tiện ích nội khu: 55 (mới có trên thiết kế).
+  - Khai thác shophouse: 35.
+- **Khách chọn loại căn dự án không bán**: các mục theo dòng hiện "Không có dòng này" thay vì "Chưa chấm".
+- **Lựa chọn thay thế**:
+  - Mốc tiền lấy theo thứ tự: giá dòng ở dự án, rồi giá giữa của dòng ở cùng cụm, rồi ngân sách khách chọn.
+  - Ưu tiên dự án cùng cụm, sau đó tới dự án cùng thành phố gần tầm tiền nhất.

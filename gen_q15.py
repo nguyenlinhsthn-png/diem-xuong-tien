@@ -15,10 +15,10 @@ NEAR={"lev":"đo theo Vinhomes Smart City","mls":"đo theo Vinhomes Ocean Park 1
 D={
 "op1":("vh","ven","mega","mature",(4,5),"căn nhỏ",None,7,0,"cc",(8,16.5),"Sapphire ~8.000, các tòa khác ~16.500 đ/m²",(75,"Cầu Ngọc Hồi (Vành đai 4) dự kiến 2027 rút ngắn đường sang phía Nam; khu đã đủ đường nội đô.")),
 "cxl":("mh","noi",None,"cxl",None,"",None,None,0,"cc",(20,25),"ước tính theo dự án Masterise cùng phân khúc (Masteri Waterfront ~20.700 đ/m²)",(70,"Metro 2A Cát Linh – Hà Đông đã chạy dọc Nguyễn Trãi; không có công trình lớn mới quanh dự án.")),
-"op2":("vh","moi","part","grow65",(0.9,0.9),"liền kề",None,4,1,"ven",None,"",(80,"Cầu Ngọc Hồi và cầu Hồng Hà trên Vành đai 4 có quyết định đầu tư, vốn và mốc 2027.")),
-"op3":("vh","moi","part","grow55",None,"",None,4,1,"ven",None,"",(80,"Hưởng cùng Vành đai 4 và cầu Ngọc Hồi như Ocean Park 2.")),
+"op2":("vh","moi","part","grow65",(0.9,0.9),"liền kề",None,4,1,"ven",None,"",(80,"Cầu Ngọc Hồi (Vành đai 3,5) và cầu Mễ Sở (Vành đai 4) có quyết định đầu tư, vốn và mốc 2027.")),
+"op3":("vh","moi","part","grow55",None,"",None,4,1,"ven",None,"",(80,"Hưởng cùng cầu Mễ Sở (Vành đai 4) và cầu Ngọc Hồi như Ocean Park 2, mốc 2027.")),
 "hlx":("vh","moi",None,"notyet45",None,"",None,None,1,"nd",None,"",(70,"Cầu vượt QL18 đã thông xe kỹ thuật, đại lộ 51 m đang thi công.")),
-"oly":("vh","moi",None,"oly",None,"",None,None,1,"ven",None,"",(80,"Cầu Ngọc Hồi, Vành đai 4 và sân vận động lớn có quyết định đầu tư; tiến độ dự án kéo dài tới 2036.")),
+"oly":("vh","moi",None,"oly",None,"",None,None,1,"ven",None,"",(80,"Cầu Ngọc Hồi (mốc 7/2027) và sân vận động Trống Đồng (dự kiến 7/2027) đang xây; tiến độ dự án kéo dài tới 2036.")),
 "smc":("vh","ven","mega","mature",(3.3,3.8),"2PN",None,7,0,"cc",(8,18),"Sapphire ~8.000 (có thể tăng ~14.300 sau hỗ trợ), Ruby ~18.000 đ/m²",(80,"Metro số 5 Văn Cao – Hòa Lạc khởi công 12/2025; đường song hành Vành đai 4 đã thông tới Đại lộ Thăng Long.")),
 "tch":("vh","noi","mega","mature",(2.5,2.8),"2PN",None,13,0,"cc",(12,17),"12.000–17.000 đ/m²",(65,"Khu nội đô đã hoàn thiện hạ tầng, không có công trình lớn mới.")),
 "wpt":("vh","noi","compact","mature",(3.1,3.4),"2PN",None,6,0,"cc",(15,18),"ước tính 15.000–18.000 đ/m² theo dự án Vinhomes cùng phân khúc",(75,"Hưởng metro số 5 phía Tây (khởi công 12/2025).")),
@@ -37,8 +37,8 @@ D={
 "mwf":("mh","ven","mega","mature",(3.1,3.3),"2PN",None,4,0,"cc",(20.7,20.7),"16.000 phí quản lý Masteri + 4.700 tiện ích Vinhomes = 20.700 đ/m²",(75,"Hưởng cầu Ngọc Hồi 2027 phía Đông.")),
 "mls":("mh","ven","mega","grow70",(3,3),"2PN (ước tính)",None,None,0,"cc",(20,21),"ước tính như Masteri Waterfront ~20.700 đ/m²",(75,"Hưởng hạ tầng phía Đông.")),
 "mpp":("mh","ven","mega","grow70",(1.5,2),"2PN (ước tính)",None,None,0,"cc",(20,21),"ước tính như Masteri Waterfront ~20.700 đ/m²",(75,"Hưởng hạ tầng phía Đông.")),
-"lsb":("mh","moi",None,"grow55",None,"",None,None,1,"cc2",(18,22),"ước tính theo dự án Masterise khác",(80,"Hưởng cầu Ngọc Hồi và cầu Hồng Hà dự kiến 7/2027.")),
-"mgc":("mh","moi",None,"grow55",None,"",None,None,1,"cc2",(18,22),"ước tính theo dự án Masterise khác",(80,"Hưởng cầu Ngọc Hồi và cầu Hồng Hà dự kiến 7/2027.")),
+"lsb":("mh","moi",None,"grow55",None,"",None,None,1,"cc2",(18,22),"ước tính theo dự án Masterise khác",(80,"Hưởng cầu Ngọc Hồi và cầu Mễ Sở (Vành đai 4), mốc 2027.")),
+"mgc":("mh","moi",None,"grow55",None,"",None,None,1,"cc2",(18,22),"ước tính theo dự án Masterise khác",(80,"Hưởng cầu Ngọc Hồi và cầu Mễ Sở (Vành đai 4), mốc 2027.")),
 "imhp":("vh","noi","compact","mature",(1,1.5),"thấp tầng",None,8,0,"tinh",(12,15),"ước tính 12.000–15.000 đ/m²",(65,"Khu trung tâm đã hoàn thiện hạ tầng.")),
 "vri":("vh","moi","part","grow55",(1,1),"thấp tầng","island",3,1,"tinh",None,"",(65,"Thủy Nguyên là khu phát triển mới của Hải Phòng, nối trung tâm bằng cầu.")),
 "vmar":("vh","noi","compact","mature",(1,1.5),"thấp tầng",None,7,0,"tinh",None,"",(65,"Khu đã hình thành, hạ tầng ổn định.")),
@@ -73,7 +73,8 @@ NGOAI={"noi":[85,"Khu đô thị đã hình thành: trường, bệnh viện, ch
  "xa":[45,"Xa trung tâm, tiện ích ngoài dự án còn rất ít; trường, bệnh viện lớn cách xa."]}
 NOI={"mega":[85,"Đại đô thị đang vận hành: công viên lớn, hồ, trường học, bệnh viện, trung tâm thương mại trong khu."],
  "compact":[75,"Dự án quy mô vừa, có hồ bơi, công viên, an ninh, thương mại chân đế; ít tiện ích lớn như bệnh viện, trường trong khu."],
- "part":[70,"Tiện ích đã vận hành một phần, phần còn lại đang xây theo quy hoạch."]}
+ "part":[70,"Tiện ích đã vận hành một phần, phần còn lại đang xây theo quy hoạch."],
+ "plan":[55,"Chưa bàn giao: tiện ích mới có trên thiết kế (hồ bơi, công viên, thương mại), chưa kiểm chứng được chất lượng và chi phí sử dụng thực tế."]}
 LAP={"mature":[85,"Đã bàn giao nhiều năm, cư dân ở thực đông."],"grow75":[75,"Dự án mới trong đại đô thị đã đông dân, dòng dân dịch chuyển về sẵn có."],
  "grow70":[70,"Dự án mới nằm trong đại đô thị đã có cư dân; cần theo dõi tiến độ bàn giao từng tòa."],"grow65":[65,"Đang bàn giao theo đợt, cư dân tăng dần nhưng chưa dày."],
  "grow55":[55,"Mới bàn giao một phần, khu vực còn ít dân; tốc độ lấp đầy phụ thuộc hạ tầng và việc làm quanh đó."],"grow55w":[55,"Cư dân đầu tiên về từ 3/2026, hàng trăm căn bàn giao 4/2026; phần lớn còn trống."],
@@ -102,14 +103,14 @@ def cpsh(fee,note):
     m=(fee[0]+fee[1])/2; s=85 if m<=10 else 75 if m<=15 else 65 if m<=20 else 55
     return [s,f"Phí quản lý {note} (chưa VAT; nguồn: trang môi giới, chưa phải biểu phí chính thức). Thêm gửi xe, bảo trì, nội thất. Thang: ≤10.000 85, ≤15.000 75, ≤20.000 65, cao hơn 55."]
 def lapnay(y,inv,k):
-    if y is None: return None
+    if y is None: return [30,"Chưa bàn giao nên hiện chưa có người ở. Mua để ở phải chờ tới khi nhận nhà, và 1–2 năm đầu sau bàn giao khu thường còn vắng."]
     s=85 if y>=8 else 80 if y>=5 else 70 if y>=3 else 55 if y>=1 else 40
     why=f"Bàn giao đợt đầu khoảng {y} năm trước" if y>=1 else "Mới bàn giao từ 2026"
     if inv: s-=15; why+="; người mua chủ yếu đầu tư, nhiều căn chưa có người ở"
     if k=="vdb": s-=10; why+="; giá rao giảm ~45%, nhiều căn rao bán lại"
     return [s,why+". Ước theo số năm vận hành, chưa khảo sát tại chỗ."]
 def cd(y,inv,big):
-    if y is None: return None
+    if y is None: return [60 if big else 50,"Chưa bàn giao nên chưa có cộng đồng để khảo sát. "+("Dự án nằm trong đại đô thị đã có cư dân, sẽ dùng chung cộng đồng và ban quản lý khu." if big else "Cộng đồng hình thành dần sau bàn giao; giai đoạn đầu nhiều căn của nhà đầu tư, ít người ở thực.")]
     s=80 if y>=5 else 70 if y>=3 else 60 if y>=1 else 50
     if inv: s-=10
     return [s,f"Cộng đồng {'đã ổn định' if y>=5 else 'đang hình thành'} sau ~{max(y,0)} năm vận hành{', quy mô đại đô thị' if big else ''}; ban quản lý của chủ đầu tư vận hành an ninh. Ước theo thời gian vận hành và tỷ lệ ở thực, chưa khảo sát tại chỗ."]
@@ -119,7 +120,7 @@ def xd(dev,y):
     s=base-(5 if y>=10 else 0)
     return [s,("Masterise bàn giao chuẩn cao, quản lý vận hành riêng" if dev=="mh" else "Vinhomes tự quản lý vận hành, chuẩn bàn giao ổn định")+(f"; dự án đã {y} năm, cần kiểm tra mức xuống cấp" if y>=10 else "")+"."]
 def kd(y,inv):
-    if y is None: return None
+    if y is None: return [35,"Kinh doanh shophouse phụ thuộc cư dân thực: dự án chưa có cư dân. Kịch bản thường gặp: 2–3 năm đầu sau bàn giao mặt bằng khó cho thuê, phải giảm giá thuê hoặc để trống."]
     s=75 if y>=5 and not inv else 65 if y>=3 and not inv else 45 if y>=1 else 35
     return [s,"Kinh doanh shophouse phụ thuộc cư dân thực: "+("đã đông dân, mặt bằng có khách." if s>=75 else "dân cư đang tăng, nhiều mặt bằng còn trống." if s>=65 else "cư dân còn mỏng, mặt bằng khó cho thuê.")]
 CDT={"vh":[85,"Vinhomes: chủ đầu tư lớn nhất Việt Nam, đã bàn giao hàng chục khu đô thị."],"mh":[85,"Masterise Homes: thương hiệu Masteri, Lumière, nhiều dự án đã bàn giao đúng chuẩn."]}
@@ -141,7 +142,7 @@ VH_POL=(70,"Hàng sơ cấp Vinhomes đang có lãi 0% 18–36 tháng hoặc chi
 MH_POL=(75,"Masterise đang hỗ trợ lãi 0% giai đoạn đầu, trần lãi khoảng 7,5%/năm 24 tháng tiếp theo, miễn phí quản lý; lợi thế đàm phán qua chính sách chủ đầu tư.")
 def sec(n): return (70,f"Khoảng {n} tin rao bán lại: sức ép bán lớn, dễ trả giá.") if n>=500 else (60,f"Khoảng {n} tin rao bán lại: có dư địa trả giá vừa phải.") if n>=60 else (50,f"Chỉ khoảng {n} tin rao bán lại: ít hàng, khó ép giá.")
 CHU={"op1":(HN_MKT,sec(887)),"cxl":(HN_MKT,MH_POL),"op2":((-22.7,None),(75,"Chính sách 8–9/2026: chiết khấu trả sớm 9%, hỗ trợ lãi 0% 18 tháng, vay 70%.")),
- "op3":((-17.9,None),VH_POL),"hlx":((-1.7,None),(75,"Chính sách từ 19/11/2026: chiết khấu 7,5%, vay 70–80%.")),"oly":(None,None),
+ "op3":((-17.9,None),VH_POL),"hlx":((-1.7,None),(75,"Chính sách từ 19/11/2026: chiết khấu 7,5%, vay 70–80%.")),"oly":(None,(50,"Chưa mở bán lẻ, chưa có giá giao dịch để so; chấm trung tính.")),
  "smc":(HN_MKT,sec(808)),"tch":(HN_MKT,sec(126)),"wpt":(HN_MKT,sec(53)),"gbay":(HN_MKT,sec(26)),"gard":(HN_MKT,sec(98)),"skl":(HN_MKT,sec(97)),"metro":(HN_MKT,sec(62)),"symp":(HN_MKT,sec(31)),
  "ggcl":((-16.6,None),VH_POL),"rvs":((-12.5,None),(60,"Hàng thứ cấp, giá rao đã điều chỉnh; có dư địa trả giá vừa phải.")),"vtl":((-1.4,None),(60,"Hàng thứ cấp; giá rao gần như đi ngang, ít sức ép bán.")),
  "vwc":((-13.9,None),VH_POL),"mwh":(HN_MKT,sec(102)),"lev":(HN_MKT,sec(84)),"mga":(HN_MKT,MH_POL),"mwf":(HN_MKT,sec(97)),"mls":(HN_MKT,sec(22)),"mpp":(HN_MKT,sec(40)),
@@ -170,12 +171,12 @@ for k,(dev,ng,noi,lap,g,tn,flag,y,inv,seg,fee,fnote,qh) in D.items():
     ck=chuky(k)
     q={"vitri":vitri(k),"ngoai":list(NGOAI[ng]),"laptl":list(LAP[lap]),"cdt":list(CDT[dev]),"giugia":list(GIU[seg]),"cpsh":cpsh(fee,fnote),"qh":[qh[0],qh[1]],"xd":xd(dev,y)}
     if ck: q["chuky"]=ck
-    if noi: q["noi"]=list(NOI[noi])
+    q["noi"]=list(NOI[noi or ("part" if k in ("lsb","mgc","mga") else "plan")])
     if g: q["thue"]=thue(g,tn)
     r=list(RR.get(flag,RR[None]))
     if flag in (None,"metro") and y is None: r=[60,"Đang xây dựng: chưa thấy báo chí nêu rủi ro lớn về ngập, tranh chấp hay môi trường."]
     q["rr"]=r
-    for key,val in (("lapnay",lapnay(y,inv,k)),("cd",cd(y,inv,noi=="mega")),("kd",kd(y,inv))):
+    for key,val in (("lapnay",lapnay(y,inv,k)),("cd",cd(y,inv,noi=="mega" or k in ("lsb","mgc","mga","mls","mpp","lev"))),("kd",kd(y,inv))):
         if val: q[key]=val
     q["_small"]=1 if (noi=="compact" and MAP[k][0]<=13) else 0
     res[k]=q

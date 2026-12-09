@@ -32,7 +32,7 @@ D={
 "skl":dict(sale=97,rentN=62,units={"1PN":u([5.07,5.92],[17.38,26.5],"ok"),"2PN":u([6.6,8.87],[18,22],"warn"),"3PN":u([9.6,14.85],[25.1,34.29],"warn")}),
 "metro":dict(sale=62,rentN=72,units={"1PN":u([8.93,9.44],[17.2,23.32]),"2PN":u([12.09,15.59],[22,31],"ok"),"3PN":u([18.84,26.56],[32.4,42.56],"warn")}),
 "symp":dict(sale=31,rentN=56,units={"1PN":u([3.55,3.99],[8.68,10.37],"ok"),"2PN":u([5.2,10.95],[12,15],"ok"),"3PN":u([10.88,15],[20,21],"warn")}),
-"ggcl":dict(sale=262,rentN=0,units={"Liền kề":u(m=[240,350],k="warn",ref="khoảng, phần đơn giá thấp của khoảng rao 240–629 tr/m² đất"),"Song lập":u(m=[300,629],k="bad"),"Đơn lập":u(m=[300,629],k="bad")}),
+"ggcl":dict(sale=262,rentN=0,mix=["mga"],units={"Liền kề":u(m=[240,350],k="warn",ref="khoảng, phần đơn giá thấp của khoảng rao 240–629 tr/m² đất"),"Song lập":u(m=[300,629],k="bad"),"Đơn lập":u(m=[300,629],k="bad")}),
 "rvs":dict(sale=137,rentN=0,units={"Liền kề":u(m=[298,450],k="ok"),"Song lập":u(m=[298,595],k="ok"),"Đơn lập":u(m=[298,595],k="bad")}),
 "vtl":dict(sale=46,rentN=0,units={"Liền kề":u(m=[171,250],k="ok"),"Song lập":u(m=[171,250],k="ok"),"Đơn lập":u(m=[171,250],k="warn")}),
 "vwc":dict(sale=113,rentN=0,units={"Liền kề":u(m=[131.5,200],k="ok"),"Song lập":u(m=[131.5,245.3],k="warn"),"Đơn lập":u(m=[131.5,245.3],k="warn")}),
