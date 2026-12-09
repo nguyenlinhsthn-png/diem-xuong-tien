@@ -62,6 +62,13 @@ Trang tự hiện phiếu 15 tiêu chí theo mục đích (Ở / Đầu tư / T�
 - `cdt`: Vinhomes 85, Masterise 85.
 - `chuky` = trung bình 2 phần. (A) Giá rao 12 tháng của dự án; nếu không có thì lấy thị trường (căn hộ thứ cấp Hà Nội −8%, TP.HCM đi ngang, CBRE Q3/2026): giảm ≥30% 55 (giảm quá sâu, chưa rõ đáy), giảm 10–30% 75, giảm 3–10% 65, ±3% 55, tăng 3–10% 50, tăng ≥10% 40. (B) Chính sách bán / sức ép bán: sơ cấp chiết khấu ≥7% hoặc lãi 0% 75, chính sách chung Vinhomes 70; thứ cấp ≥500 tin rao 70, 60–499 tin 60, dưới 60 tin 50. Chưa mở bán thì để trống. Không mặc định giá giảm là đáy.
 - `vtcan` (trên trang): trung bình các mục khách chọn: hướng, tầng (thấp tầng: vị trí lô), view (mặt nước 90, công viên 85, thành phố 80, đường lớn 60, nội khu kín 55, gần trạm điện/rác/công trường 40).
+- **Chấm theo dòng căn** (file `data/projects-units.js`, sinh bằng `tools/gen_units.py`): mỗi dự án có giá rao bán (tỷ/căn) hoặc đơn giá đất, giá thuê rao, đánh giá dòng (ok/warn/bad) theo từng dòng: Studio, 1PN, 2PN, 3PN, Liền kề, Shophouse, Song lập, Tứ lập, Đơn lập. Các tiêu chí đổi theo dòng khách chọn:
+  - `cong`: dòng nên mua 80, cân nhắc 55, không ưu tiên 35.
+  - `tk`: điểm thanh khoản dự án cộng/trừ theo tổng tiền (cao tầng ≤3 tỷ +5, ≤5 +3, ≤8 0, ≤12 −5, cao hơn −10; thấp tầng ≤10 tỷ +5, ≤20 0, ≤40 −8, cao hơn −15), dòng không ưu tiên −5.
+  - `thue`: lợi suất ròng từ giá thuê / giá bán của đúng dòng (cùng thang như trên).
+  - `von`: tiền lãi theo mức vay khách khai (13%/năm, thử 16%), so với tiền thuê; vượt ngân sách −10.
+  - Thấp tầng chỉ có đơn giá đất thì ước tổng giá theo diện tích phổ biến (liền kề 80 m², shophouse 90, tứ lập 130, song lập 170, đơn lập 300), ghi "khoảng".
+  - Dòng chưa có số liệu thì ghi rõ và chấm chung cả dự án, không lấy số dự án khác.
 - Số liệu chưa xác thực 100% thì viết "khoảng" (trang tự đổi ký hiệu "~" thành "khoảng").
 - `cpsh` (cao tầng, phí quản lý chưa VAT/m²): ≤10.000 đ 85, ≤15.000 75, ≤20.000 65, cao hơn 55; thấp tầng 70. Phí chưa có nguồn thì ghi "ước tính".
 - `qh`: chấm riêng dựa trên cùng căn cứ hạ tầng với `tang` (văn bản phê duyệt, vốn, mốc hoàn thành).
